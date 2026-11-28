@@ -200,12 +200,10 @@
           <div class="section-head">
             <p class="badge">Магазин</p>
             <h2>Тейпи для практики</h2>
-            <p class="lead">
-              Підбірка з Physiokit — тейпи для обличчя та тіла. Замовлення на сайті партнера.
-            </p>
+            <p class="lead">Тейпи для обличчя та тіла. Купуйте прямо тут — оплата на сайті.</p>
           </div>
           <div class="shop-grid" id="shop-grid"></div>
-          <div class="shop-footer" id="shop-footer"></div>
+          <p class="shop-note" id="shop-note" hidden></p>
         </div>
       </section>
 
@@ -276,6 +274,19 @@
 
     <div class="sticky-cta" hidden>
       <a class="btn" href="#courses" data-featured-cta>Приєднатися</a>
+    </div>
+
+    <div class="shop-checkout" id="shop-checkout" hidden>
+      <button class="shop-checkout-backdrop" type="button" aria-label="Закрити" data-checkout-close></button>
+      <div class="shop-checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+        <button class="shop-checkout-close" type="button" aria-label="Закрити" data-checkout-close></button>
+        <p class="badge">Оформлення</p>
+        <h2 id="checkout-title">Купівля тейпа</h2>
+        <div class="shop-checkout-product" data-checkout-product></div>
+        <p class="shop-checkout-price" data-checkout-price></p>
+        <a class="btn" href="#" data-checkout-pay>Оплатити</a>
+        <p class="shop-checkout-hint">Оплата через WayForPay прямо на цій сторінці.</p>
+      </div>
     </div>
 
     <div class="lightbox" id="lightbox" hidden>

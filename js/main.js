@@ -6,7 +6,8 @@
   const coursesGrid = document.getElementById("courses-grid");
   const shopSection = document.getElementById("shop");
   const shopGrid = document.getElementById("shop-grid");
-  const shopFooter = document.getElementById("shop-footer");
+  const shopNote = document.getElementById("shop-note");
+  const shopCheckout = document.getElementById("shop-checkout");
   const reviewsGrid = document.getElementById("reviews-grid");
   const reviewsSection = document.getElementById("reviews");
   const reviewsNav = document.querySelector("[data-nav-reviews]");
@@ -147,17 +148,102 @@
 
   const shop = config.shop || {};
   const products = Array.isArray(shop.products) ? shop.products : [];
+  let checkoutPayUrl = "";
+
+  const closeCheckout = () => {
+    if (!shopCheckout) return;
+    shopCheckout.hidden = true;
+    document.body.classList.remove("is-locked");
+    checkoutPayUrl = "";
+  };
+
+  const openCheckout = (product) => {
+    if (!shopCheckout || !product) return;
+    checkoutPayUrl = product.payUrl || "";
+
+    const title = shopCheckout.querySelector("#checkout-title");
+    const productBox = shopCheckout.querySelector("[data-checkout-product]");
+    const priceBox = shopCheckout.querySelector("[data-checkout-price]");
+    const pay = shopCheckout.querySelector("[data-checkout-pay]");
+    const hint = shopCheckout.querySelector(".shop-checkout-hint");
+
+    if (title) title.textContent = "Купівля тейпа";
+    if (productBox) {
+      productBox.replaceChildren();
+      if (product.image) {
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.fullTitle || product.title || "Тейп";
+        productBox.appendChild(image);
+      }
+      const name = document.createElement("div");
+      name.className = "shop-checkout-product-text";
+      const label = document.createElement("p");
+      label.className = "shop-card-tag";
+      label.textContent = product.tag || "";
+      const heading = document.createElement("h3");
+      heading.textContent = product.title || product.fullTitle || "Тейп";
+      name.appendChild(label);
+      name.appendChild(heading);
+      productBox.appendChild(name);
+    }
+    if (priceBox) priceBox.textContent = product.price || "";
+
+    if (pay) {
+      const ready = Boolean(checkoutPayUrl);
+      pay.classList.toggle("is-disabled", !ready);
+      pay.textContent = ready ? "Оплатити" : "Оплата недоступна";
+      pay.setAttribute("aria-disabled", ready ? "false" : "true");
+      if (ready) pay.href = checkoutPayUrl;
+      else pay.removeAttribute("href");
+    }
+    if (hint) {
+      hint.textContent = checkoutPayUrl
+        ? "Оплата через WayForPay прямо на цій сторінці."
+        : "Для цього товару ще не додано посилання оплати WayForPay.";
+    }
+
+    shopCheckout.hidden = false;
+    document.body.classList.add("is-locked");
+  };
+
+  shopCheckout?.querySelectorAll("[data-checkout-close]").forEach((node) => {
+    node.addEventListener("click", closeCheckout);
+  });
+
+  shopCheckout?.querySelector("[data-checkout-pay]")?.addEventListener("click", (event) => {
+    if (!checkoutPayUrl) {
+      event.preventDefault();
+      return;
+    }
+    if (!window.Wayforpay) return;
+    event.preventDefault();
+    new window.Wayforpay().invoice(checkoutPayUrl, true);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && shopCheckout && !shopCheckout.hidden) {
+      closeCheckout();
+    }
+  });
 
   if (products.length && shopSection && shopGrid) {
     shopSection.hidden = false;
 
+    if (shopNote && shop.note) {
+      shopNote.hidden = false;
+      shopNote.textContent = shop.note;
+    }
+
+    if (window.location.hash === "#shop") {
+      requestAnimationFrame(() => {
+        shopSection.scrollIntoView({ block: "start" });
+      });
+    }
+
     products.forEach((product) => {
-      const card = document.createElement("a");
+      const card = document.createElement("article");
       card.className = "shop-card";
-      card.href = product.url;
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-      card.setAttribute("aria-label", product.fullTitle || product.title || "Тейп");
 
       const media = document.createElement("div");
       media.className = "shop-card-media";
@@ -189,59 +275,20 @@
       if (product.price) {
         const price = document.createElement("p");
         price.className = "shop-card-price";
-        if (product.oldPrice) {
-          const old = document.createElement("s");
-          old.textContent = product.oldPrice;
-          price.appendChild(old);
-        }
-        const current = document.createElement("span");
-        current.textContent = product.price;
-        price.appendChild(current);
+        price.textContent = product.price;
         body.appendChild(price);
       }
 
-      const cta = document.createElement("span");
-      cta.className = "shop-card-cta";
-      cta.textContent = "Купити на Physiokit";
-      body.appendChild(cta);
+      const buy = document.createElement("button");
+      buy.type = "button";
+      buy.className = "btn shop-card-buy";
+      buy.textContent = "Купити";
+      buy.addEventListener("click", () => openCheckout(product));
+      body.appendChild(buy);
 
       card.appendChild(body);
       shopGrid.appendChild(card);
     });
-
-    if (shopFooter) {
-      if (shop.note) {
-        const note = document.createElement("p");
-        note.className = "shop-note";
-        note.textContent = shop.note;
-        shopFooter.appendChild(note);
-      }
-
-      const actions = document.createElement("div");
-      actions.className = "shop-actions";
-
-      if (shop.catalogUrl) {
-        const catalog = document.createElement("a");
-        catalog.className = "btn";
-        catalog.href = shop.catalogUrl;
-        catalog.target = "_blank";
-        catalog.rel = "noopener noreferrer";
-        catalog.textContent = shop.catalogCta || "Усі тейпи на Physiokit";
-        actions.appendChild(catalog);
-      }
-
-      if (shop.telegramUrl) {
-        const telegram = document.createElement("a");
-        telegram.className = "btn btn-ghost";
-        telegram.href = shop.telegramUrl;
-        telegram.target = "_blank";
-        telegram.rel = "noopener noreferrer";
-        telegram.textContent = shop.telegramCta || "Написати Яніні";
-        actions.appendChild(telegram);
-      }
-
-      if (actions.childElementCount) shopFooter.appendChild(actions);
-    }
   }
 
   const reviews = Array.isArray(config.reviews) ? config.reviews : [];

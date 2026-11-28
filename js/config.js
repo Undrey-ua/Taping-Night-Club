@@ -38,12 +38,10 @@ window.CLUB_CONFIG = {
     { src: "assets/reviews/IMG_1401.jpg", alt: "Відгук учасниці клубу" },
   ],
 
+  // Для кожного товару вкажіть payUrl — посилання кнопки WayForPay з кабінету
+  // (так само, як для курсу). Тоді «Купити» одразу відкриє оплату на сайті.
   shop: {
-    catalogUrl: "https://physiokit.com.ua/uk/kinesio-tejpy/",
-    catalogCta: "Усі тейпи на Physiokit",
-    note: "Замовлення оформлюєте на сайті Physiokit. Для учасниць клубу діють спеціальні умови — напишіть Яніні в Telegram.",
-    telegramUrl: "https://t.me/yanina_vov",
-    telegramCta: "Написати Яніні",
+    note: "Оплата прямо на сайті через WayForPay.",
     products: [
       {
         id: "ares-beauty-tape",
@@ -51,9 +49,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп для обличчя Ares Beauty 5см х 5м",
         tag: "Для обличчя",
         price: "357 грн",
-        oldPrice: "420 грн",
         image: "assets/shop/ares-beauty-tape.jpg",
-        url: "https://physiokit.com.ua/uk/ares-beauty-tape",
+        payUrl: "",
       },
       {
         id: "ares-beauty-gentle-tape",
@@ -61,9 +58,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп для обличчя Ares Beauty Gentle 5см х 5м",
         tag: "Для обличчя",
         price: "357 грн",
-        oldPrice: "420 грн",
         image: "assets/shop/ares-beauty-gentle-tape.png",
-        url: "https://physiokit.com.ua/uk/ares-beauty-gentle-tape",
+        payUrl: "",
       },
       {
         id: "kindmax-face-tape",
@@ -71,9 +67,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп для обличчя Kindmax Face Tape 5см х 5м",
         tag: "Для обличчя",
         price: "225 грн",
-        oldPrice: "265 грн",
         image: "assets/shop/kindmax-face-tape.jpg",
-        url: "https://physiokit.com.ua/uk/kindmax-face-tape",
+        payUrl: "",
       },
       {
         id: "ares-beauty-gentle-half-tape",
@@ -81,9 +76,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп для обличчя Ares Beauty Gentle Half 2,5см х 10м",
         tag: "Для обличчя",
         price: "357 грн",
-        oldPrice: "420 грн",
         image: "assets/shop/ares-beauty-gentle-half-tape.jpg",
-        url: "https://physiokit.com.ua/uk/ares-beauty-gentle-half-tape",
+        payUrl: "",
       },
       {
         id: "rocktape-digit-gentle",
@@ -91,9 +85,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп для обличчя RockTape Beauty Half Gentle 2,5см х 10м",
         tag: "Для обличчя",
         price: "656 грн",
-        oldPrice: "820 грн",
         image: "assets/shop/rocktape-digit-gentle.png",
-        url: "https://physiokit.com.ua/uk/rocktape-digit-gentle",
+        payUrl: "",
       },
       {
         id: "ares-kinesiology-tape",
@@ -101,9 +94,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп Ares Uncut 5см х 5м Корея",
         tag: "Для тіла",
         price: "315 грн",
-        oldPrice: "370 грн",
         image: "assets/shop/ares-kinesiology-tape.jpg",
-        url: "https://physiokit.com.ua/uk/ares-kinesiology-tape",
+        payUrl: "",
       },
       {
         id: "ares-air-punch",
@@ -111,9 +103,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп Ares Air Punch 5см х 5м з перфорацією",
         tag: "Для тіла",
         price: "387 грн",
-        oldPrice: "455 грн",
         image: "assets/shop/ares-air-punch.jpg",
-        url: "https://physiokit.com.ua/uk/ares-air-punch",
+        payUrl: "",
       },
       {
         id: "kindmax-kinesiology-tape",
@@ -121,9 +112,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп Kindmax 5см х 5м",
         tag: "Для тіла",
         price: "200 грн",
-        oldPrice: "235 грн",
         image: "assets/shop/kindmax-kinesiology-tape.jpg",
-        url: "https://physiokit.com.ua/uk/kindmax-kinesiology-tape",
+        payUrl: "",
       },
       {
         id: "rocktape-kinesiology-tape",
@@ -131,9 +121,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп RockTape #2 Standard 5см х 5м",
         tag: "Для тіла",
         price: "616 грн",
-        oldPrice: "770 грн",
         image: "assets/shop/rocktape-kinesiology-tape.jpg",
-        url: "https://physiokit.com.ua/uk/rocktape-kinesiology-tape",
+        payUrl: "",
       },
       {
         id: "rocktape-tape-designer",
@@ -141,9 +130,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп RockTape #2 Design 5см х 5м принти",
         tag: "Для тіла",
         price: "656 грн",
-        oldPrice: "820 грн",
         image: "assets/shop/rocktape-tape-designer.jpg",
-        url: "https://physiokit.com.ua/uk/rocktape-tape-designer",
+        payUrl: "",
       },
       {
         id: "ares-extreme-kinesiology-tape",
@@ -151,9 +139,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп Ares Extreme 5см х 5м",
         tag: "Для тіла",
         price: "357 грн",
-        oldPrice: "420 грн",
         image: "assets/shop/ares-extreme-kinesiology-tape.jpg",
-        url: "https://physiokit.com.ua/uk/ares-extreme-kinesiology-tape",
+        payUrl: "",
       },
       {
         id: "rocktape-h2o-kinesiology-tape",
@@ -161,9 +148,8 @@ window.CLUB_CONFIG = {
         fullTitle: "Кінезіо тейп RockTape #3 H2O 5см х 5м водостійкий",
         tag: "Для тіла",
         price: "656 грн",
-        oldPrice: "820 грн",
         image: "assets/shop/rocktape-h2o-kinesiology-tape.jpg",
-        url: "https://physiokit.com.ua/uk/rocktape-h2o-kinesiology-tape",
+        payUrl: "",
       },
     ],
   },

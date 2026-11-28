@@ -49,15 +49,15 @@
   const formatUkDayMonth = (date) =>
     `${date.getDate()} ${MONTHS_UK[date.getMonth()]}`;
 
-  // Показує дату старту, поки не минув місяць після неї.
-  // Якщо дати немає або місяць уже минув — «Вже скоро!».
+  // Показує дату старту в день старту включно.
+  // З наступного дня, якщо нову дату не задано — «Вже скоро!».
   const resolveStartLabel = (startDateValue, comingSoonLabel, now = new Date()) => {
     const soon = comingSoonLabel || "Вже скоро!";
     const start = parseLocalDate(startDateValue);
     if (!start) return { label: soon, isComingSoon: true, dateText: null };
 
     const expires = new Date(start);
-    expires.setMonth(expires.getMonth() + 1);
+    expires.setDate(expires.getDate() + 1);
     const dateText = formatUkDayMonth(start);
 
     if (startOfDay(now) >= startOfDay(expires)) {

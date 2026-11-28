@@ -4,6 +4,9 @@
   const toggle = document.querySelector("[data-nav-toggle]");
   const gallery = document.getElementById("gallery-grid");
   const coursesGrid = document.getElementById("courses-grid");
+  const shopSection = document.getElementById("shop");
+  const shopGrid = document.getElementById("shop-grid");
+  const shopFooter = document.getElementById("shop-footer");
   const reviewsGrid = document.getElementById("reviews-grid");
   const reviewsSection = document.getElementById("reviews");
   const reviewsNav = document.querySelector("[data-nav-reviews]");
@@ -140,6 +143,105 @@
       card.appendChild(offer);
       coursesGrid.appendChild(card);
     });
+  }
+
+  const shop = config.shop || {};
+  const products = Array.isArray(shop.products) ? shop.products : [];
+
+  if (products.length && shopSection && shopGrid) {
+    shopSection.hidden = false;
+
+    products.forEach((product) => {
+      const card = document.createElement("a");
+      card.className = "shop-card";
+      card.href = product.url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.setAttribute("aria-label", product.fullTitle || product.title || "Тейп");
+
+      const media = document.createElement("div");
+      media.className = "shop-card-media";
+
+      if (product.image) {
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.fullTitle || product.title || "Тейп";
+        image.loading = "lazy";
+        media.appendChild(image);
+      }
+
+      card.appendChild(media);
+
+      const body = document.createElement("div");
+      body.className = "shop-card-body";
+
+      if (product.tag) {
+        const tag = document.createElement("p");
+        tag.className = "shop-card-tag";
+        tag.textContent = product.tag;
+        body.appendChild(tag);
+      }
+
+      const title = document.createElement("h3");
+      title.textContent = product.title || product.fullTitle || "Тейп";
+      body.appendChild(title);
+
+      if (product.price) {
+        const price = document.createElement("p");
+        price.className = "shop-card-price";
+        if (product.oldPrice) {
+          const old = document.createElement("s");
+          old.textContent = product.oldPrice;
+          price.appendChild(old);
+        }
+        const current = document.createElement("span");
+        current.textContent = product.price;
+        price.appendChild(current);
+        body.appendChild(price);
+      }
+
+      const cta = document.createElement("span");
+      cta.className = "shop-card-cta";
+      cta.textContent = "Купити на Physiokit";
+      body.appendChild(cta);
+
+      card.appendChild(body);
+      shopGrid.appendChild(card);
+    });
+
+    if (shopFooter) {
+      if (shop.note) {
+        const note = document.createElement("p");
+        note.className = "shop-note";
+        note.textContent = shop.note;
+        shopFooter.appendChild(note);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "shop-actions";
+
+      if (shop.catalogUrl) {
+        const catalog = document.createElement("a");
+        catalog.className = "btn";
+        catalog.href = shop.catalogUrl;
+        catalog.target = "_blank";
+        catalog.rel = "noopener noreferrer";
+        catalog.textContent = shop.catalogCta || "Усі тейпи на Physiokit";
+        actions.appendChild(catalog);
+      }
+
+      if (shop.telegramUrl) {
+        const telegram = document.createElement("a");
+        telegram.className = "btn btn-ghost";
+        telegram.href = shop.telegramUrl;
+        telegram.target = "_blank";
+        telegram.rel = "noopener noreferrer";
+        telegram.textContent = shop.telegramCta || "Написати Яніні";
+        actions.appendChild(telegram);
+      }
+
+      if (actions.childElementCount) shopFooter.appendChild(actions);
+    }
   }
 
   const reviews = Array.isArray(config.reviews) ? config.reviews : [];

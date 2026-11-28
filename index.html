@@ -38,7 +38,12 @@
         <nav class="nav" id="nav">
           <a href="#about">Про клуб</a>
           <a href="#program">Формат</a>
+          <a href="#shop">Магазин</a>
           <a href="#reviews" data-nav-reviews hidden>Відгуки</a>
+          <button class="cart-nav-btn" type="button" data-cart-open aria-label="Кошик">
+            Кошик
+            <span class="cart-count" data-cart-count hidden>0</span>
+          </button>
           <a href="https://www.instagram.com/yanina.vov" target="_blank" rel="noopener noreferrer">
             <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -184,10 +189,25 @@
             <p class="warn-note">
               Також рекомендую мати тейп для тіла шириною 5 см: протягом місяця ми будемо працювати не лише з обличчям.
             </p>
+            <p class="kit-shop-link">
+              <a class="btn btn-dark" href="#shop">Обрати тейпи в магазині</a>
+            </p>
           </div>
           <figure class="kit-visual">
             <img src="assets/intake/tapes.jpg" alt="Рекомендації тейпів для обличчя: K-Active Gentle, RockTape Beauty Hemp, CureTape Beauty, Ares Beauty Gentle" />
           </figure>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="shop" hidden>
+        <div class="container" data-reveal>
+          <div class="section-head">
+            <p class="badge">Магазин</p>
+            <h2>Тейпи для практики</h2>
+            <p class="lead">Тейпи для обличчя та тіла. Додайте в кошик і оплатіть на сайті через WayForPay.</p>
+          </div>
+          <div class="shop-grid" id="shop-grid"></div>
+          <p class="shop-note" id="shop-note" hidden></p>
         </div>
       </section>
 
@@ -260,6 +280,51 @@
       <a class="btn" href="#courses" data-featured-cta>Приєднатися</a>
     </div>
 
+    <div class="shop-cart" id="shop-cart" hidden data-mode="cart">
+      <button class="shop-cart-backdrop" type="button" aria-label="Закрити" data-cart-close></button>
+      <div class="shop-cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <button class="shop-cart-close" type="button" aria-label="Закрити" data-cart-close></button>
+        <p class="badge">Магазин</p>
+        <h2 id="cart-title" data-cart-title>Кошик</h2>
+
+        <p class="cart-empty" data-cart-empty>Кошик порожній. Оберіть тейп у магазині.</p>
+        <div class="cart-list" data-cart-list hidden></div>
+
+        <div class="cart-summary">
+          <span>Разом</span>
+          <strong data-cart-total>0 грн</strong>
+        </div>
+
+        <form class="checkout-form" data-checkout-form hidden>
+          <label>
+            Ім’я
+            <input name="firstName" type="text" autocomplete="given-name" required />
+          </label>
+          <label>
+            Прізвище
+            <input name="lastName" type="text" autocomplete="family-name" required />
+          </label>
+          <label>
+            Телефон
+            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380..." required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" placeholder="optional@email.com" />
+          </label>
+          <button class="btn" type="submit" data-cart-pay>Оплатити через WayForPay</button>
+        </form>
+
+        <div class="cart-actions">
+          <button class="btn" type="button" data-cart-to-checkout>Оформити замовлення</button>
+          <button class="btn btn-ghost" type="button" data-cart-back hidden>Назад до кошика</button>
+        </div>
+
+        <p class="shop-checkout-hint" data-cart-hint></p>
+        <p class="cart-status" data-cart-status role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
     <div class="lightbox" id="lightbox" hidden>
       <button class="lightbox-close" type="button" aria-label="Закрити" data-lightbox-close></button>
       <button class="lightbox-nav is-prev" type="button" aria-label="Попередній відгук" data-lightbox-prev></button>
@@ -271,7 +336,9 @@
     </div>
 
     <script src="js/config.js"></script>
+    <script src="js/hmac-md5.js"></script>
     <script src="https://secure.wayforpay.com/server/pay-widget.js" id="widget-wfp-script"></script>
+    <script src="js/shop.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

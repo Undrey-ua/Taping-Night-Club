@@ -38,10 +38,18 @@ window.CLUB_CONFIG = {
     { src: "assets/reviews/IMG_1401.jpg", alt: "Відгук учасниці клубу" },
   ],
 
-  // Для кожного товару вкажіть payUrl — посилання кнопки WayForPay з кабінету
-  // (так само, як для курсу). Тоді «Купити» одразу відкриє оплату на сайті.
+  // WayForPay для магазину (кошик + віджет оплати).
+  // Дані з кабінету WayForPay → Налаштування магазину.
+  wayforpay: {
+    merchantAccount: "",
+    merchantDomainName: "taping.in.ua",
+    secretKey: "",
+    currency: "UAH",
+    language: "UA",
+  },
+
   shop: {
-    note: "Оплата прямо на сайті через WayForPay.",
+    note: "Додайте тейпи в кошик і оплатіть через WayForPay прямо на сайті.",
     products: [
       {
         id: "ares-beauty-tape",
@@ -50,7 +58,6 @@ window.CLUB_CONFIG = {
         tag: "Для обличчя",
         price: "357 грн",
         image: "assets/shop/ares-beauty-tape.jpg",
-        payUrl: "",
       },
       {
         id: "ares-beauty-gentle-tape",
@@ -59,7 +66,6 @@ window.CLUB_CONFIG = {
         tag: "Для обличчя",
         price: "357 грн",
         image: "assets/shop/ares-beauty-gentle-tape.png",
-        payUrl: "",
       },
       {
         id: "kindmax-face-tape",
@@ -68,7 +74,6 @@ window.CLUB_CONFIG = {
         tag: "Для обличчя",
         price: "225 грн",
         image: "assets/shop/kindmax-face-tape.jpg",
-        payUrl: "",
       },
       {
         id: "ares-beauty-gentle-half-tape",
@@ -77,7 +82,6 @@ window.CLUB_CONFIG = {
         tag: "Для обличчя",
         price: "357 грн",
         image: "assets/shop/ares-beauty-gentle-half-tape.jpg",
-        payUrl: "",
       },
       {
         id: "rocktape-digit-gentle",
@@ -86,7 +90,6 @@ window.CLUB_CONFIG = {
         tag: "Для обличчя",
         price: "656 грн",
         image: "assets/shop/rocktape-digit-gentle.png",
-        payUrl: "",
       },
       {
         id: "ares-kinesiology-tape",
@@ -95,7 +98,6 @@ window.CLUB_CONFIG = {
         tag: "Для тіла",
         price: "315 грн",
         image: "assets/shop/ares-kinesiology-tape.jpg",
-        payUrl: "",
       },
       {
         id: "ares-air-punch",
@@ -104,7 +106,6 @@ window.CLUB_CONFIG = {
         tag: "Для тіла",
         price: "387 грн",
         image: "assets/shop/ares-air-punch.jpg",
-        payUrl: "",
       },
       {
         id: "kindmax-kinesiology-tape",
@@ -113,7 +114,6 @@ window.CLUB_CONFIG = {
         tag: "Для тіла",
         price: "200 грн",
         image: "assets/shop/kindmax-kinesiology-tape.jpg",
-        payUrl: "",
       },
       {
         id: "rocktape-kinesiology-tape",
@@ -122,7 +122,6 @@ window.CLUB_CONFIG = {
         tag: "Для тіла",
         price: "616 грн",
         image: "assets/shop/rocktape-kinesiology-tape.jpg",
-        payUrl: "",
       },
       {
         id: "rocktape-tape-designer",
@@ -131,7 +130,6 @@ window.CLUB_CONFIG = {
         tag: "Для тіла",
         price: "656 грн",
         image: "assets/shop/rocktape-tape-designer.jpg",
-        payUrl: "",
       },
       {
         id: "ares-extreme-kinesiology-tape",
@@ -140,7 +138,6 @@ window.CLUB_CONFIG = {
         tag: "Для тіла",
         price: "357 грн",
         image: "assets/shop/ares-extreme-kinesiology-tape.jpg",
-        payUrl: "",
       },
       {
         id: "rocktape-h2o-kinesiology-tape",
@@ -149,7 +146,6 @@ window.CLUB_CONFIG = {
         tag: "Для тіла",
         price: "656 грн",
         image: "assets/shop/rocktape-h2o-kinesiology-tape.jpg",
-        payUrl: "",
       },
     ],
   },
